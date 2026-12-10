@@ -1,0 +1,19 @@
+# Secrets and credentials: never commit
+.env
+*.json
+!.github/**/*.json
+*.pem
+*.p12
+*.key
+client_secret*
+
+# Local data
+logs/
+*.jsonl
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/

@@ -1,0 +1,4 @@
+fastmcp==4.2.7
+google-ads==35.1.0
+py-key-value-aio[firestore]==0.5.0
+cryptography>=44
