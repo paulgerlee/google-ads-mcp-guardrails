@@ -1,4 +1,4 @@
-"""google-ads-write-mcp: full Google Ads API read/write access over MCP, with guarded writes.
+"""google-ads-mcp-guardrails: full Google Ads API read/write access over MCP, with guarded writes.
 
 Read tools run directly. Every write goes through two steps:
   1. A ``preview_*`` tool validates the change with Google (validate_only=True),
@@ -72,8 +72,8 @@ if REMOTE:
         raise SystemExit("JWT_SIGNING_KEY must be at least 32 characters of random data.")
 
 logging.basicConfig(level=logging.INFO, stream=sys.stderr)
-log = logging.getLogger("google-ads-write-mcp")
-audit_log = logging.getLogger("google-ads-write-mcp.audit")
+log = logging.getLogger("google-ads-mcp-guardrails")
+audit_log = logging.getLogger("google-ads-mcp-guardrails.audit")
 
 READ_TOOL = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
 PREVIEW = ToolAnnotations(readOnlyHint=True, openWorldHint=True)
@@ -106,7 +106,7 @@ def _build_auth():
             key_sanitization_strategy=FirestoreV1KeySanitizationStrategy(),
             collection_sanitization_strategy=FirestoreV1CollectionSanitizationStrategy(),
         )
-        key = derive_jwt_key(high_entropy_material=os.environ["JWT_SIGNING_KEY"], salt="google-ads-write-mcp-storage")
+        key = derive_jwt_key(high_entropy_material=os.environ["JWT_SIGNING_KEY"], salt="google-ads-mcp-guardrails-storage")
         storage = FernetEncryptionWrapper(key_value=store, fernet=Fernet(key), raise_on_decryption_error=False)
 
     return GoogleProvider(
@@ -121,7 +121,7 @@ def _build_auth():
 
 
 mcp = FastMCP(
-    "google-ads-write",
+    "google-ads-guardrails",
     instructions=(
         "Full Google Ads API access. Accounts can be referenced by name "
         "(see list_accounts) or ID. Read with "
@@ -667,7 +667,7 @@ def preview_image_asset(customer: str, image_url: str, name: str) -> dict[str, A
     cid = resolve_customer(customer)
     require_writer(user, cid)
     _check_public_https_url(image_url)
-    req = urllib.request.Request(image_url, headers={"User-Agent": "google-ads-write-mcp"})
+    req = urllib.request.Request(image_url, headers={"User-Agent": "google-ads-mcp-guardrails"})
     with urllib.request.build_opener(_NoRedirect).open(req, timeout=30) as r:
         data = r.read(5 * 1024 * 1024 + 1)
     if len(data) > 5 * 1024 * 1024:

@@ -1,4 +1,4 @@
-# google-ads-write-mcp
+# google-ads-mcp-guardrails
 
 **A self-hosted MCP server that gives Claude (and other MCP clients) full read *and* write access to the Google Ads API: for your whole team, behind your Google Workspace login, with a preview-and-approve step for every change.**
 
@@ -38,7 +38,7 @@
 For one person on one machine with Claude Code. No cloud deployment needed.
 
 ```bash
-git clone https://github.com/<you>/google-ads-write-mcp && cd google-ads-write-mcp
+git clone https://github.com/paulgerlee/google-ads-mcp-guardrails && cd google-ads-mcp-guardrails
 uv venv --python 3.13 .venv && uv pip install -r requirements.txt   # or: python -m venv .venv && pip install -r requirements.txt
 
 # Credentials: either a service account key (stored OUTSIDE the repo) …
@@ -84,7 +84,7 @@ When you trust it, drop `READ_ONLY=true` and add a permission rule so every exec
 The architecture in one sentence: **Cloud Run runs the server *as* your service account (no key file); people log in with Google; the server checks their domain; Google Ads calls use the service account.**
 
 ```
-Claude (claude.ai / Claude Code) ──OAuth──▶ Cloud Run: google-ads-write-mcp ──service account──▶ Google Ads API
+Claude (claude.ai / Claude Code) ──OAuth──▶ Cloud Run: google-ads-mcp-guardrails ──service account──▶ Google Ads API
                     ▲                         │  Firestore: login sessions (encrypted)
              Google login (your domain)       │  Secret Manager: OAuth client + signing key
                                               └▶ Cloud Logging: audit trail
@@ -121,7 +121,7 @@ Cloud console → **Google Auth Platform** → *Get started*:
 Google Auth Platform → **Clients** → **+ Create client**:
 - Application type: **Web application**
 - Authorized JavaScript origins: *leave empty*
-- **Authorized redirect URIs:** `https://google-ads-write-mcp-<PROJECT_NUMBER>.<REGION>.run.app/auth/callback`
+- **Authorized redirect URIs:** `https://google-ads-mcp-guardrails-<PROJECT_NUMBER>.<REGION>.run.app/auth/callback`
   (`gcloud projects describe my-gcp-project --format="value(projectNumber)"`; region e.g. `europe-west3`)
 
 > ⚠️ **Two pitfalls we hit:**
@@ -271,7 +271,7 @@ If you only need reporting, use the official server.
 
 ## 9. Operations: logs, rollback, cost
 
-- **Audit log:** Cloud Logging → `resource.labels.service_name="google-ads-write-mcp" jsonPayload.message="google_ads_change"`. Each entry has `user`, `customer_id`, `operations`, `before`, `result`.
+- **Audit log:** Cloud Logging → `resource.labels.service_name="google-ads-mcp-guardrails" jsonPayload.message="google_ads_change"`. Each entry has `user`, `customer_id`, `operations`, `before`, `result`.
 - **Undo a change:** the audit entry contains the previous values; ask Claude to preview the reverse change.
 - **Roll back the server:** Cloud Run → Revisions → route traffic to the previous revision.
 - **Cost:** scales to zero; the first request after idle takes ~5–10 s (cold start). Firestore and Secret Manager stay in free tiers for typical team use.

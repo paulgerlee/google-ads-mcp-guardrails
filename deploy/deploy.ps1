@@ -1,4 +1,4 @@
-# Deploys google-ads-write-mcp to Cloud Run (Windows PowerShell). Safe to re-run.
+# Deploys google-ads-mcp-guardrails to Cloud Run (Windows PowerShell). Safe to re-run.
 #
 # Example:
 #   powershell -ExecutionPolicy Bypass -File deploy\deploy.ps1 `
@@ -14,7 +14,7 @@ param(
     [Parameter(Mandatory = $true)][string]$MccId,
     [Parameter(Mandatory = $true)][string]$AllowedDomains,
     [string]$Region = "europe-west3",
-    [string]$Service = "google-ads-write-mcp",
+    [string]$Service = "google-ads-mcp-guardrails",
     [string]$WriteEmails = "",
     [string]$WriteCustomers = "",
     [string]$MaxBudgetMicros = "",

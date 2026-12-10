@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploys google-ads-write-mcp to Cloud Run. Safe to re-run (idempotent).
+# Deploys google-ads-mcp-guardrails to Cloud Run. Safe to re-run (idempotent).
 #
 # Required environment variables:
 #   PROJECT_ID        Google Cloud project ID
@@ -7,7 +7,7 @@
 #   MCC_ID            Your Google Ads manager account ID (digits only)
 #   ALLOWED_DOMAINS   Comma-separated Google Workspace domains allowed to log in, e.g. "example.com"
 # Optional:
-#   REGION (default europe-west3), SERVICE (default google-ads-write-mcp),
+#   REGION (default europe-west3), SERVICE (default google-ads-mcp-guardrails),
 #   WRITE_EMAILS, WRITE_CUSTOMERS, READ_ONLY=true, MAX_BUDGET_MICROS, MAX_BUDGET_INCREASE_PCT
 #
 # Before the first run, create the OAuth client (README, step 4) and store it:
@@ -20,7 +20,7 @@ set -euo pipefail
 : "${MCC_ID:?set MCC_ID}"
 : "${ALLOWED_DOMAINS:?set ALLOWED_DOMAINS}"
 REGION="${REGION:-europe-west3}"
-SERVICE="${SERVICE:-google-ads-write-mcp}"
+SERVICE="${SERVICE:-google-ads-mcp-guardrails}"
 cd "$(dirname "$0")/.."
 g() { gcloud "$@" --project "$PROJECT_ID" --quiet; }
 

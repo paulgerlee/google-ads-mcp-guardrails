@@ -27,12 +27,12 @@ SMALL = load_font(14)
 
 # (kind, text, color). kind: "type" = typed char by char, "line" = appears at once, "pause" = hold (text = seconds)
 SCRIPT = [
-    ("line", "Claude Code  ·  MCP server: google-ads-write", DIM),
+    ("line", "Claude Code  ·  MCP server: google-ads-guardrails", DIM),
     ("line", "", FG),
     ("type", "> Pause 'Brand | Test' in Acme Search and cut its budget to 50/day", USER),
     ("pause", "0.6", None),
     ("line", "", FG),
-    ("line", "● google-ads-write · preview_mutate (Acme Search)", TOOL),
+    ("line", "● google-ads-guardrails · preview_mutate (Acme Search)", TOOL),
     ("line", "  ✓ validated by Google (validate_only) · nothing changed yet", OK),
     ("line", "", FG),
     ("line", "  change                      before        after", DIM),
@@ -45,15 +45,15 @@ SCRIPT = [
     ("type", "> yes, apply it", USER),
     ("pause", "0.5", None),
     ("line", "", FG),
-    ("line", "  Allow google-ads-write · execute_change(chg_Q2x9fLp4)?  [y/N]  y", WARN),
+    ("line", "  Allow google-ads-guardrails · execute_change(chg_Q2x9fLp4)?  [y/N]  y", WARN),
     ("pause", "0.7", None),
-    ("line", "● google-ads-write · execute_change", TOOL),
+    ("line", "● google-ads-guardrails · execute_change", TOOL),
     ("line", "  ✓ applied to live account · audit logged (user, before, result)", OK),
     ("pause", "1.4", None),
     ("line", "", FG),
     ("type", "> Now raise the Shopping budget from 100 to 400/day", USER),
     ("pause", "0.5", None),
-    ("line", "● google-ads-write · preview_mutate (Acme Shopping)", TOOL),
+    ("line", "● google-ads-guardrails · preview_mutate (Acme Shopping)", TOOL),
     ("line", "  × blocked: budget would rise 300%; MAX_BUDGET_INCREASE_PCT is 50%", ACCENT),
     ("pause", "3.0", None),
 ]
